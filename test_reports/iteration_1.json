@@ -1,0 +1,62 @@
+{
+  "summary": "First E2E smoke test of iS Tech MVP. All 12 backend endpoints in scope return correct status/shape. All requested frontend flows (Home, Loja+Cart+CEP, Checkout PIX, Rastreio, iS Care, iS Select, Contato, Diagnostico page) load and work end-to-end. One integration issue: EMERGENT_LLM_KEY is budget-exceeded so the /api/ai/diagnostic endpoint returns the code's fallback stub (structured JSON but with placeholder content) instead of real Claude output.",
+  "tested_scope": ["backend", "frontend", "auth", "integration"],
+  "passed": [
+    "GET /api/products -> 200, 8 items",
+    "GET /api/products?category=fones -> 200, 1 item, category=fones",
+    "GET /api/used-phones -> 200, 4 items",
+    "GET /api/testimonials -> 200, 4 items (grew to 5 after POST)",
+    "GET /api/blog -> 200, 3 posts",
+    "GET /api/blog/5-sinais-manutencao-celular -> 200 with title",
+    "GET /api/repairs/IS-000123 -> 200, status=em_reparo",
+    "GET /api/repairs/INVALID-XYZ -> 404",
+    "GET /api/freight/75845000 -> 200 (ViaCEP): city=Palestina de Goiás, uf=GO, shipping=14.9",
+    "GET /api/freight/00000000 -> 404 CEP não encontrado",
+    "POST /api/orders (pix) -> 200 with valid pix_code string",
+    "POST /api/orders (boleto) -> 200 with boleto_code",
+    "POST /api/contact -> 200 success (requires subject field)",
+    "POST /api/appointments -> 200 success (uses customer_name/customer_phone/customer_email/service_id/service_name/preferred_date/preferred_time)",
+    "POST /api/testimonials -> 200, new item created and appears in GET",
+    "POST /api/ai/diagnostic -> 200 with correct JSON schema (likely_problem, probable_causes[], estimated_min/max, urgency, confidence, recommendation, disclaimer)",
+    "POST /api/auth/login (correct) -> 200 with JWT (225 chars)",
+    "POST /api/auth/login (wrong password) -> 401",
+    "GET /api/auth/me with Bearer -> 200, role=admin",
+    "Frontend Home loads, floating-whatsapp visible",
+    "Frontend /loja: 8 add-to-cart products, add works, cart drawer opens, cep-input + calc-freight-btn work, cart-total = R$ 94.80 after CEP 75845-000",
+    "Frontend /checkout: full form submits with pix, confirmation screen shows 'Pedido confirmado!' with pix copia-e-cola code + MOCKED banner",
+    "Frontend /rastreio: IS-000123 returns and renders status timeline",
+    "Frontend /is-care: 3 plans (Essencial, Plus, Premium) with 3 Assinar buttons",
+    "Frontend /is-select: 6 WhatsApp CTA links visible",
+    "Frontend /contato: form submits, success toast shown",
+    "Frontend /diagnostico: page loads with wizard form"
+  ],
+  "failed": [
+    {
+      "area": "AI Diagnostic (integration)",
+      "issue": "EMERGENT_LLM_KEY budget exceeded — LiteLLM returns 400 'Budget has been exceeded! Current cost: 0.0, Max budget: 0.0'. Backend catches the exception and returns a hardcoded fallback JSON: likely_problem='Não foi possível gerar diagnóstico automático agora.', estimated_min/max=0.0, confidence=baixa. Endpoint returns 200 with correct schema so UI does not visibly break, but the AI is NOT actually running. This directly contradicts the acceptance criterion 'uses real Claude Sonnet 4.5 via Emergent LLM key'.",
+      "evidence": "/var/log/supervisor/backend.err.log shows: 'litellm.BadRequestError: OpenAIException - Budget has been exceeded! Current cost: 0.0, Max budget: 0.0' during POST /api/ai/diagnostic. Sample response: likely_problem='Não foi possível gerar diagnóstico automático agora.', causes=1, estimated_min=0.0, estimated_max=0.0.",
+      "priority": "HIGH"
+    },
+    {
+      "area": "Frontend meta",
+      "issue": "<title> is still 'Emergent | Fullstack App' on Home instead of iS Tech branded title.",
+      "evidence": "await page.title() returned 'Emergent | Fullstack App' on /.",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "Refresh / top-up the EMERGENT_LLM_KEY budget (or provision a new key) so /api/ai/diagnostic actually calls Claude Sonnet 4.5. Current fallback masks the failure with a 200 response.",
+    "(Optional) Update public/index.html <title> to iS Tech branding."
+  ],
+  "success_rate": {"backend": "100% (12/12 endpoints reachable and returning correct schema; AI content is fallback, not real Claude)", "frontend": "100% (8/8 flows tested pass)"},
+  "retest_needed": true,
+  "full_testing_deferred": true,
+  "notes": {
+    "mocked_integrations": ["Mercado Pago (pix/boleto codes are stubbed strings, confirmed shown in UI with 'Integração Mercado Pago em modo demonstração (MOCKED)' banner)"],
+    "schema_notes": [
+      "POST /api/orders expects flat fields (customer_name/customer_email/customer_phone/cep/address/items/subtotal/shipping/total/payment_method), not nested customer object.",
+      "POST /api/appointments expects customer_name/customer_phone/customer_email/service_id/service_name/preferred_date/preferred_time.",
+      "POST /api/contact requires 'subject' field."
+    ]
+  }
+}

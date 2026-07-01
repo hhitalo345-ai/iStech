@@ -1,56 +1,48 @@
-import { useEffect } from "react";
-import "@/App.css";
+import React, { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { Toaster } from "sonner";
+import Layout from "./components/Layout";
+import CartDrawer from "./components/CartDrawer";
+import Home from "./pages/Home";
+import Assistencia from "./pages/Assistencia";
+import ISSelect from "./pages/ISSelect";
+import Loja from "./pages/Loja";
+import Suporte from "./pages/Suporte";
+import ISCare from "./pages/ISCare";
+import Empresarial from "./pages/Empresarial";
+import QuemSomos from "./pages/QuemSomos";
+import Contato from "./pages/Contato";
+import Rastreio from "./pages/Rastreio";
+import { Blog, BlogPost } from "./pages/Blog";
+import Diagnostico from "./pages/Diagnostico";
+import Checkout from "./pages/Checkout";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+export default function App() {
+  const [cartOpen, setCartOpen] = useState(false);
+  const openCart = () => setCartOpen(true);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
+    <BrowserRouter>
+      <Toaster position="top-right" theme="dark" richColors />
+      <Layout onOpenCart={openCart}>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Home />} />
+          <Route path="/assistencia" element={<Assistencia />} />
+          <Route path="/is-select" element={<ISSelect />} />
+          <Route path="/loja" element={<Loja onOpenCart={openCart} />} />
+          <Route path="/suporte" element={<Suporte />} />
+          <Route path="/is-care" element={<ISCare />} />
+          <Route path="/empresarial" element={<Empresarial />} />
+          <Route path="/quem-somos" element={<QuemSomos />} />
+          <Route path="/contato" element={<Contato />} />
+          <Route path="/rastreio" element={<Rastreio />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/diagnostico" element={<Diagnostico />} />
+          <Route path="/checkout" element={<Checkout />} />
         </Routes>
-      </BrowserRouter>
-    </div>
+      </Layout>
+      <CartDrawer open={cartOpen} onOpenChange={setCartOpen} />
+    </BrowserRouter>
   );
 }
-
-export default App;
