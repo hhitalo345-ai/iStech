@@ -1,0 +1,117 @@
+{
+  "brand": {
+    "name": "iS Tech",
+    "location": "Cachoeira Alta - GO, Brazil",
+    "domain": "Premium Technology, Technical Assistance, E-commerce, Services",
+    "vibe": "Apple/Samsung inspired, minimalist, elegant, trust, innovation, premium"
+  },
+  "theme_archetype": {
+    "theme": "dark",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) mixed with Archetype 5 (Luxury)",
+    "description": "Deep obsidian dark theme with electric blue accents to create a cinematic, precise, and highly premium tech experience."
+  },
+  "design_system": {
+    "colors": {
+      "background": "#0D0D1A",
+      "surface": "#12121A",
+      "surface_elevated": "#1A1A26",
+      "primary": "#0055FF",
+      "primary_hover": "#3377FF",
+      "secondary": "#7DF9FF",
+      "text_primary": "#F5F5F7",
+      "text_secondary": "#A0A0AB",
+      "border": "#2A2A35",
+      "success": "#10B981",
+      "error": "#EF4444"
+    },
+    "typography": {
+      "heading_font": "Outfit, sans-serif",
+      "body_font": "Manrope, sans-serif",
+      "rules": [
+        "Headings must use 'tracking-tight'.",
+        "Use fluid scaling for large display text (e.g., 'text-5xl md:text-7xl').",
+        "Never use Inter for headings."
+      ]
+    },
+    "layout": {
+      "spacing_scale": "Generous spacing. Use p-8, p-12 for containers.",
+      "grid": "Bento Grid for features and services (grid-cols-1 md:grid-cols-12 with varied spans).",
+      "border_radius": "rounded-2xl for main cards, rounded-full for buttons."
+    },
+    "surfaces": {
+      "header": "Crystal Glassmorphism: backdrop-blur-xl bg-[#0D0D1A]/70 border-b border-[#2A2A35]",
+      "cards": "bg-[#12121A] border border-[#2A2A35] hover:border-[#0055FF]/50 transition-colors shadow-sm",
+      "buttons": {
+        "primary": "bg-[#0055FF] text-white hover:bg-[#3377FF] hover:shadow-[0_0_20px_rgba(0,85,255,0.4)]",
+        "secondary": "bg-transparent border border-[#2A2A35] text-white hover:border-[#0055FF] hover:text-[#0055FF]"
+      }
+    }
+  },
+  "pages": {
+    "Home": "Hero with soft electric blue gradient glow, bold Outfit typography, macro smartphone image. Differentials in an asymmetrical Bento grid.",
+    "Technical Assistance": "Services catalog using minimalist cards with subtle hover lift and thin electric blue borders on active state.",
+    "iS Select": "Marketplace for used phones. Image-heavy cards, dark background makes device screens pop.",
+    "Store": "Accessories e-commerce with cart slide-out (Shadcn Sheet component).",
+    "Online Support": "Multi-step form (Shadcn Form) for scheduling and an AI Diagnostic Wizard interface.",
+    "iS Care Plans": "3-column pricing table. The 'Premium' plan uses the 'Tracing Beam' glowing border effect.",
+    "Business Area": "B2B section with high-contrast minimalist typography and enterprise service listings.",
+    "Repair Status": "Clean, centered search input (large text) for tracking codes.",
+    "Contact & About Us": "Interactive map layout, elegant typography telling the brand's premium story."
+  },
+  "media": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/22032432/pexels-photo-22032432.jpeg",
+        "category": "hero",
+        "description": "Elegant smartphone on black satin for primary hero section"
+      }
+    ],
+    "is_select_phones": [
+      {
+        "url": "https://images.pexels.com/photos/6751554/pexels-photo-6751554.jpeg",
+        "category": "marketplace",
+        "description": "Premium smartphones from above on dark surface"
+      }
+    ],
+    "technical_assistance": [
+      {
+        "url": "https://images.pexels.com/photos/6755056/pexels-photo-6755056.jpeg",
+        "category": "services",
+        "description": "Technician repairing smartphone under microscope"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1550041473-d296a3a8a18a",
+        "category": "services",
+        "description": "Smartphone repair close up"
+      }
+    ],
+    "accessories_store": [
+      {
+        "url": "https://images.unsplash.com/photo-1676902496097-c5a9c7dc64f9",
+        "category": "ecommerce",
+        "description": "Wireless earbuds on dark surface"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1566036655097-0dbc3253a818",
+        "category": "ecommerce",
+        "description": "Smartwatch with dark aesthetic"
+      }
+    ],
+    "support_and_team": [
+      {
+        "url": "https://images.pexels.com/photos/7681300/pexels-photo-7681300.jpeg",
+        "category": "support",
+        "description": "Friendly tech support agent"
+      }
+    ]
+  },
+  "components": [
+    "Shadcn UI (Button, Card, Input, Select, Dialog, Sheet, Form, Tabs)",
+    "Framer Motion for page transitions and card hover effects",
+    "Lucide React for crisp, minimalist iconography"
+  ],
+  "accessibility_and_testing": {
+    "data_testid_rule": "Every interactive element MUST have a unique data-testid attribute in kebab-case (e.g., data-testid='hero-cta-button').",
+    "contrast_rule": "Ensure APCA contrast ratio is met, especially for text over dark surfaces."
+  }
+}
