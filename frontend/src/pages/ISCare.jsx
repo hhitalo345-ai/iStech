@@ -20,9 +20,9 @@ const PLANS = [
 export default function ISCare() {
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
-      <p className="text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">iS Care</p>
+      <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">iS Care</p>
       <h1 className="font-display text-5xl md:text-6xl font-semibold tracking-tight">Planos mensais premium</h1>
-      <p className="mt-4 text-[#A0A0AB] max-w-2xl">Cuide da sua tecnologia com um clube exclusivo. Suporte contínuo, descontos e prioridade em todos os serviços iS Tech.</p>
+      <p className="mt-4 text-[#A0A0A6] max-w-2xl">Cuide da sua tecnologia com um clube exclusivo. Suporte contínuo, descontos e prioridade em todos os serviços iS Tech.</p>
 
       <div className="mt-14 grid md:grid-cols-3 gap-6">
         {PLANS.map((p) => (
@@ -32,20 +32,20 @@ export default function ISCare() {
             className={`rounded-3xl p-8 relative ${p.highlight ? "tracing-border" : "is-card"}`}
           >
             {p.highlight && (
-              <span className="absolute -top-3 left-8 text-xs px-3 py-1 rounded-full bg-[#0055FF] text-white flex items-center gap-1">
+              <span className="absolute -top-3 left-8 text-xs px-3 py-1 rounded-full bg-[#D4AF37] text-white flex items-center gap-1">
                 <Sparkles size={12} /> {p.tag}
               </span>
             )}
             <h3 className="font-display text-2xl font-semibold">{p.name}</h3>
-            <p className="text-xs text-[#A0A0AB] mt-1">{p.tag}</p>
+            <p className="text-xs text-[#A0A0A6] mt-1">{p.tag}</p>
             <div className="mt-6">
               <span className="font-display text-5xl font-semibold">R$ {p.price.toFixed(2).replace(".", ",")}</span>
-              <span className="text-[#A0A0AB]">/mês</span>
+              <span className="text-[#A0A0A6]">/mês</span>
             </div>
             <ul className="mt-8 space-y-3">
               {p.features.map((f, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm">
-                  <Check size={16} className="text-[#0055FF] shrink-0 mt-0.5" /> <span>{f}</span>
+                  <Check size={16} className="text-[#D4AF37] shrink-0 mt-0.5" /> <span>{f}</span>
                 </li>
               ))}
             </ul>

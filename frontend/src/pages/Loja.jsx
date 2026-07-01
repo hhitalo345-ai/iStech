@@ -28,7 +28,7 @@ export default function Loja({ onOpenCart }) {
 
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
-      <p className="text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">Loja</p>
+      <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">Loja</p>
       <h1 className="font-display text-5xl md:text-6xl font-semibold tracking-tight">Acessórios premium</h1>
 
       <div className="mt-8 flex flex-wrap gap-2">
@@ -38,7 +38,7 @@ export default function Loja({ onOpenCart }) {
             data-testid={`cat-${c.id || "todos"}`}
             onClick={() => setCat(c.id)}
             className={`px-4 py-2 rounded-full text-sm border transition-colors ${
-              cat === c.id ? "bg-[#0055FF] border-[#0055FF] text-white" : "border-[#2A2A35] text-[#A0A0AB] hover:border-[#0055FF]"
+              cat === c.id ? "bg-[#D4AF37] border-[#D4AF37] text-white" : "border-[#262626] text-[#A0A0A6] hover:border-[#D4AF37]"
             }`}
           >
             {c.label}
@@ -49,11 +49,11 @@ export default function Loja({ onOpenCart }) {
       <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {products.map((p) => (
           <div key={p.id} data-testid={`product-${p.id}`} className="is-card rounded-2xl overflow-hidden group">
-            <div className="aspect-square overflow-hidden bg-[#1A1A26]">
+            <div className="aspect-square overflow-hidden bg-[#1A1A1A]">
               <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div className="p-4">
-              <p className="text-xs text-[#A0A0AB] uppercase">{p.category}</p>
+              <p className="text-xs text-[#A0A0A6] uppercase">{p.category}</p>
               <h3 className="font-display text-sm font-semibold mt-1 line-clamp-2">{p.name}</h3>
               <p className="mt-3 font-display text-lg font-semibold">R$ {p.price.toFixed(2)}</p>
               <button

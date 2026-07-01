@@ -19,16 +19,16 @@ const SERVICES = [
 export default function Assistencia() {
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
-      <p className="text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">Assistência Técnica</p>
+      <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">Assistência Técnica</p>
       <h1 className="font-display text-5xl md:text-6xl font-semibold tracking-tight">Reparos com garantia</h1>
-      <p className="mt-4 text-[#A0A0AB] max-w-2xl">Diagnóstico transparente, peças de qualidade, técnicos certificados. Sua tecnologia em boas mãos.</p>
+      <p className="mt-4 text-[#A0A0A6] max-w-2xl">Diagnóstico transparente, peças de qualidade, técnicos certificados. Sua tecnologia em boas mãos.</p>
 
       <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
         {SERVICES.map((s, i) => (
           <div key={i} data-testid={`service-${i}`} className="is-card rounded-2xl p-6">
-            <s.icon size={26} className="text-[#0055FF] mb-4" />
+            <s.icon size={26} className="text-[#D4AF37] mb-4" />
             <h3 className="font-display text-lg font-semibold mb-2">{s.name}</h3>
-            <p className="text-sm text-[#A0A0AB]">{s.desc}</p>
+            <p className="text-sm text-[#A0A0A6]">{s.desc}</p>
             <a
               data-testid={`service-quote-${i}`}
               href={WHATSAPP_LINK(`Olá! Gostaria de um orçamento para: ${s.name}`)}

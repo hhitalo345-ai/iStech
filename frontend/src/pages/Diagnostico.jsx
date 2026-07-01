@@ -38,17 +38,17 @@ export default function Diagnostico() {
 
   return (
     <div className="max-w-5xl mx-auto px-5 lg:px-8 py-16">
-      <div className="flex items-center gap-2 text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">
+      <div className="flex items-center gap-2 text-[#F5D67A] text-sm uppercase tracking-widest mb-2">
         <Sparkles size={14} /> Diagnóstico Inteligente
       </div>
       <h1 className="font-display text-5xl md:text-6xl font-semibold tracking-tight">Descubra o que seu aparelho tem</h1>
-      <p className="mt-4 text-[#A0A0AB] max-w-2xl">Nossa IA analisa os sintomas do seu aparelho e gera uma estimativa do problema e do valor de reparo em segundos.</p>
+      <p className="mt-4 text-[#A0A0A6] max-w-2xl">Nossa IA analisa os sintomas do seu aparelho e gera uma estimativa do problema e do valor de reparo em segundos.</p>
 
       <div className="mt-10 is-card rounded-3xl p-6 md:p-8 space-y-5">
         <div className="grid md:grid-cols-3 gap-4">
           <div>
-            <label className="text-xs text-[#A0A0AB]">Tipo de aparelho</label>
-            <select data-testid="diag-type" value={f.device_type} onChange={e => setF({...f, device_type: e.target.value})} className="mt-2 w-full h-10 rounded-lg bg-[#0D0D1A] border border-[#2A2A35] px-3 text-white text-sm">
+            <label className="text-xs text-[#A0A0A6]">Tipo de aparelho</label>
+            <select data-testid="diag-type" value={f.device_type} onChange={e => setF({...f, device_type: e.target.value})} className="mt-2 w-full h-10 rounded-lg bg-[#0A0A0A] border border-[#262626] px-3 text-white text-sm">
               <option value="smartphone">Smartphone</option>
               <option value="notebook">Notebook</option>
               <option value="tablet">Tablet</option>
@@ -56,17 +56,17 @@ export default function Diagnostico() {
             </select>
           </div>
           <div>
-            <label className="text-xs text-[#A0A0AB]">Marca</label>
-            <Input data-testid="diag-brand" placeholder="Ex: Apple, Samsung..." value={f.brand} onChange={e => setF({...f, brand: e.target.value})} className="mt-2 bg-[#0D0D1A] border-[#2A2A35] text-white" />
+            <label className="text-xs text-[#A0A0A6]">Marca</label>
+            <Input data-testid="diag-brand" placeholder="Ex: Apple, Samsung..." value={f.brand} onChange={e => setF({...f, brand: e.target.value})} className="mt-2 bg-[#0A0A0A] border-[#262626] text-white" />
           </div>
           <div>
-            <label className="text-xs text-[#A0A0AB]">Modelo</label>
-            <Input data-testid="diag-model" placeholder="Ex: iPhone 13, Galaxy S22..." value={f.model} onChange={e => setF({...f, model: e.target.value})} className="mt-2 bg-[#0D0D1A] border-[#2A2A35] text-white" />
+            <label className="text-xs text-[#A0A0A6]">Modelo</label>
+            <Input data-testid="diag-model" placeholder="Ex: iPhone 13, Galaxy S22..." value={f.model} onChange={e => setF({...f, model: e.target.value})} className="mt-2 bg-[#0A0A0A] border-[#262626] text-white" />
           </div>
         </div>
 
         <div>
-          <label className="text-xs text-[#A0A0AB]">Sintomas (selecione todos que se aplicam)</label>
+          <label className="text-xs text-[#A0A0A6]">Sintomas (selecione todos que se aplicam)</label>
           <div className="mt-2 flex flex-wrap gap-2">
             {SYMPTOMS.map(s => (
               <button
@@ -74,7 +74,7 @@ export default function Diagnostico() {
                 data-testid={`sym-${s.replace(/\s+/g, "-").toLowerCase()}`}
                 onClick={() => toggleSymptom(s)}
                 className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${
-                  f.symptoms.includes(s) ? "bg-[#0055FF] border-[#0055FF] text-white" : "border-[#2A2A35] text-[#A0A0AB] hover:border-[#0055FF]"
+                  f.symptoms.includes(s) ? "bg-[#D4AF37] border-[#D4AF37] text-white" : "border-[#262626] text-[#A0A0A6] hover:border-[#D4AF37]"
                 }`}
               >
                 {s}
@@ -85,8 +85,8 @@ export default function Diagnostico() {
 
         <div className="grid md:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs text-[#A0A0AB]">Quando começou?</label>
-            <select data-testid="diag-when" value={f.when_started} onChange={e => setF({...f, when_started: e.target.value})} className="mt-2 w-full h-10 rounded-lg bg-[#0D0D1A] border border-[#2A2A35] px-3 text-white text-sm">
+            <label className="text-xs text-[#A0A0A6]">Quando começou?</label>
+            <select data-testid="diag-when" value={f.when_started} onChange={e => setF({...f, when_started: e.target.value})} className="mt-2 w-full h-10 rounded-lg bg-[#0A0A0A] border border-[#262626] px-3 text-white text-sm">
               <option value="hoje">Hoje</option>
               <option value="essa-semana">Essa semana</option>
               <option value="esse-mes">Esse mês</option>
@@ -94,8 +94,8 @@ export default function Diagnostico() {
             </select>
           </div>
           <div>
-            <label className="text-xs text-[#A0A0AB]">Sofreu queda ou molhou?</label>
-            <select data-testid="diag-damage" value={f.dropped_or_wet} onChange={e => setF({...f, dropped_or_wet: e.target.value})} className="mt-2 w-full h-10 rounded-lg bg-[#0D0D1A] border border-[#2A2A35] px-3 text-white text-sm">
+            <label className="text-xs text-[#A0A0A6]">Sofreu queda ou molhou?</label>
+            <select data-testid="diag-damage" value={f.dropped_or_wet} onChange={e => setF({...f, dropped_or_wet: e.target.value})} className="mt-2 w-full h-10 rounded-lg bg-[#0A0A0A] border border-[#262626] px-3 text-white text-sm">
               <option value="nao">Não</option>
               <option value="caiu">Sofreu queda</option>
               <option value="molhou">Contato com líquido</option>
@@ -104,7 +104,7 @@ export default function Diagnostico() {
           </div>
         </div>
 
-        <Textarea data-testid="diag-info" placeholder="Informações adicionais (opcional)" value={f.additional_info} onChange={e => setF({...f, additional_info: e.target.value})} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
+        <Textarea data-testid="diag-info" placeholder="Informações adicionais (opcional)" value={f.additional_info} onChange={e => setF({...f, additional_info: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
 
         <Button data-testid="diag-submit" onClick={submit} disabled={loading} className="w-full btn-primary rounded-full h-12">
           {loading ? <><Loader2 className="animate-spin mr-2" size={16} /> Analisando com IA...</> : <><Sparkles size={16} className="mr-2" /> Gerar diagnóstico</>}
@@ -113,14 +113,14 @@ export default function Diagnostico() {
 
       {result && (
         <div data-testid="diag-result" className="mt-10 tracing-border rounded-3xl p-8">
-          <div className="flex items-center gap-2 text-[#7DF9FF] text-xs uppercase tracking-widest">
+          <div className="flex items-center gap-2 text-[#F5D67A] text-xs uppercase tracking-widest">
             <Sparkles size={12} /> Resultado da análise
           </div>
           <h2 className="mt-3 font-display text-3xl font-semibold">{result.likely_problem}</h2>
 
           <div className="mt-6 grid md:grid-cols-2 gap-6">
             <div>
-              <p className="text-xs text-[#A0A0AB] mb-2">Causas prováveis</p>
+              <p className="text-xs text-[#A0A0A6] mb-2">Causas prováveis</p>
               <ul className="space-y-1 text-sm">
                 {result.probable_causes.map((c, i) => <li key={i} className="text-[#F5F5F7]">• {c}</li>)}
               </ul>
@@ -128,22 +128,22 @@ export default function Diagnostico() {
             <div className="space-y-3">
               {result.estimated_max > 0 && (
                 <div>
-                  <p className="text-xs text-[#A0A0AB]">Estimativa do reparo</p>
-                  <p className="font-display text-3xl font-semibold text-[#0055FF]">R$ {result.estimated_min.toFixed(2)} — R$ {result.estimated_max.toFixed(2)}</p>
+                  <p className="text-xs text-[#A0A0A6]">Estimativa do reparo</p>
+                  <p className="font-display text-3xl font-semibold text-[#D4AF37]">R$ {result.estimated_min.toFixed(2)} — R$ {result.estimated_max.toFixed(2)}</p>
                 </div>
               )}
               <div className="flex gap-3 text-xs">
-                <span className="px-3 py-1 rounded-full bg-[#0055FF]/15 text-[#7DF9FF] border border-[#0055FF]/30">Urgência: {result.urgency}</span>
-                <span className="px-3 py-1 rounded-full bg-[#12121A] border border-[#2A2A35]">Confiança: {result.confidence}</span>
+                <span className="px-3 py-1 rounded-full bg-[#D4AF37]/15 text-[#F5D67A] border border-[#D4AF37]/30">Urgência: {result.urgency}</span>
+                <span className="px-3 py-1 rounded-full bg-[#121212] border border-[#262626]">Confiança: {result.confidence}</span>
               </div>
             </div>
           </div>
 
           <p className="mt-6 text-sm text-[#F5F5F7]"><b>Recomendação:</b> {result.recommendation}</p>
 
-          <div className="mt-6 flex items-start gap-2 p-4 rounded-xl bg-[#1A1A26] border border-[#2A2A35]">
-            <AlertCircle size={16} className="text-[#7DF9FF] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#A0A0AB]">{result.disclaimer}</p>
+          <div className="mt-6 flex items-start gap-2 p-4 rounded-xl bg-[#1A1A1A] border border-[#262626]">
+            <AlertCircle size={16} className="text-[#F5D67A] shrink-0 mt-0.5" />
+            <p className="text-xs text-[#A0A0A6]">{result.disclaimer}</p>
           </div>
         </div>
       )}

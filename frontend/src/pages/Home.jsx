@@ -31,13 +31,13 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-16 md:pt-24 pb-20 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <span className="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full border border-[#2A2A35] text-[#7DF9FF] mb-6">
+              <span className="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full border border-[#262626] text-[#F5D67A] mb-6">
                 <Sparkles size={14} /> Cachoeira Alta — GO
               </span>
               <h1 className="font-display text-5xl md:text-7xl font-semibold leading-[1.02] tracking-tight">
-                Tecnologia com <span className="text-[#0055FF]">confiança</span>.
+                Tecnologia com <span className="text-[#D4AF37]">confiança</span>.
               </h1>
-              <p className="mt-6 text-lg md:text-xl text-[#A0A0AB] max-w-xl">
+              <p className="mt-6 text-lg md:text-xl text-[#A0A0A6] max-w-xl">
                 Assistência, seminovos e soluções inteligentes. Atendimento premium para você e sua empresa.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -52,12 +52,12 @@ export default function Home() {
                 <Link
                   data-testid="hero-shop-btn"
                   to="/loja"
-                  className="rounded-full px-6 py-3 text-sm font-medium border border-[#2A2A35] hover:border-[#0055FF] transition-colors inline-flex items-center gap-2"
+                  className="rounded-full px-6 py-3 text-sm font-medium border border-[#262626] hover:border-[#D4AF37] transition-colors inline-flex items-center gap-2"
                 >
                   Comprar acessórios <ArrowRight size={16} />
                 </Link>
               </div>
-              <div className="mt-10 flex items-center gap-8 text-sm text-[#A0A0AB]">
+              <div className="mt-10 flex items-center gap-8 text-sm text-[#A0A0A6]">
                 <div><span className="text-white text-2xl font-display font-semibold">10K+</span><br/>Reparos realizados</div>
                 <div><span className="text-white text-2xl font-display font-semibold">98%</span><br/>Satisfação</div>
                 <div><span className="text-white text-2xl font-display font-semibold">90d</span><br/>Garantia</div>
@@ -80,7 +80,7 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
         <div className="flex items-end justify-between mb-10">
           <div>
-            <p className="text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">Diferenciais</p>
+            <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">Diferenciais</p>
             <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-tight">Por que escolher a iS Tech</h2>
           </div>
         </div>
@@ -94,9 +94,9 @@ export default function Home() {
                 data-testid={`diff-${idx}`}
                 className={`is-card rounded-2xl p-6 md:p-8 ${spans[idx]}`}
               >
-                <Icon size={28} className="text-[#0055FF] mb-4" />
+                <Icon size={28} className="text-[#D4AF37] mb-4" />
                 <h3 className="font-display text-xl font-semibold mb-2">{d.title}</h3>
-                <p className="text-sm text-[#A0A0AB]">{d.desc}</p>
+                <p className="text-sm text-[#A0A0A6]">{d.desc}</p>
               </div>
             );
           })}
@@ -117,8 +117,8 @@ export default function Home() {
             </div>
             <div className="p-6">
               <h3 className="font-display text-2xl font-semibold">{c.title}</h3>
-              <p className="text-[#A0A0AB] mt-2">{c.desc}</p>
-              <p className="mt-4 text-[#0055FF] text-sm inline-flex items-center gap-1">Explorar <ArrowRight size={14} /></p>
+              <p className="text-[#A0A0A6] mt-2">{c.desc}</p>
+              <p className="mt-4 text-[#D4AF37] text-sm inline-flex items-center gap-1">Explorar <ArrowRight size={14} /></p>
             </div>
           </Link>
         ))}
@@ -126,16 +126,16 @@ export default function Home() {
 
       {/* Testimonials */}
       <section className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
-        <p className="text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">Avaliações</p>
+        <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">Avaliações</p>
         <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mb-10">Clientes que confiam</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {testimonials.slice(0, 4).map((t) => (
             <div key={t.id} data-testid={`testimonial-${t.id}`} className="is-card rounded-2xl p-6">
-              <div className="flex text-[#0055FF] mb-3">
-                {Array.from({ length: t.rating }).map((_, i) => <Star key={i} size={14} fill="#0055FF" />)}
+              <div className="flex text-[#D4AF37] mb-3">
+                {Array.from({ length: t.rating }).map((_, i) => <Star key={i} size={14} fill="#D4AF37" />)}
               </div>
               <p className="text-sm text-[#F5F5F7] mb-4">"{t.comment}"</p>
-              <p className="text-xs text-[#A0A0AB]">— {t.name} · {t.service}</p>
+              <p className="text-xs text-[#A0A0A6]">— {t.name} · {t.service}</p>
             </div>
           ))}
         </div>

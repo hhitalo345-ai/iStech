@@ -46,25 +46,25 @@ export default function Suporte() {
 
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
-      <p className="text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">Suporte Online</p>
+      <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">Suporte Online</p>
       <h1 className="font-display text-5xl md:text-6xl font-semibold tracking-tight">Atendimento remoto</h1>
-      <p className="mt-4 text-[#A0A0AB] max-w-2xl">Resolva seus problemas de tecnologia sem sair de casa. Rápido, seguro e transparente.</p>
+      <p className="mt-4 text-[#A0A0A6] max-w-2xl">Resolva seus problemas de tecnologia sem sair de casa. Rápido, seguro e transparente.</p>
 
       <div className="mt-12 grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 grid md:grid-cols-2 gap-4">
           {SERVICES.map((s) => (
             <div key={s.id} data-testid={`support-${s.id}`} className="is-card rounded-2xl p-5">
-              <s.icon size={22} className="text-[#0055FF] mb-3" />
+              <s.icon size={22} className="text-[#D4AF37] mb-3" />
               <h3 className="font-display text-base font-semibold">{s.name}</h3>
-              <p className="text-xs text-[#A0A0AB] mt-1">{s.desc}</p>
+              <p className="text-xs text-[#A0A0A6] mt-1">{s.desc}</p>
               <div className="mt-4 flex items-center justify-between">
                 <span className="text-sm">
-                  {s.price === 0 ? <span className="text-[#7DF9FF]">Grátis</span> : <>a partir de <b>R$ {s.price}</b></>}
+                  {s.price === 0 ? <span className="text-[#F5D67A]">Grátis</span> : <>a partir de <b>R$ {s.price}</b></>}
                 </span>
                 <button
                   data-testid={`schedule-${s.id}`}
                   onClick={() => setSelected(s)}
-                  className="text-xs px-3 py-1.5 rounded-full bg-[#0055FF] text-white font-medium"
+                  className="text-xs px-3 py-1.5 rounded-full bg-[#D4AF37] text-white font-medium"
                 >
                   Agendar
                 </button>
@@ -77,20 +77,20 @@ export default function Suporte() {
           <h3 className="font-display text-2xl font-semibold mb-4">Agendar atendimento</h3>
           {selected ? (
             <>
-              <p className="text-sm mb-4 p-3 rounded-xl bg-[#0055FF]/10 border border-[#0055FF]/20">
+              <p className="text-sm mb-4 p-3 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20">
                 Serviço: <b>{selected.name}</b>
               </p>
               <div className="space-y-3">
-                <Input data-testid="app-name" placeholder="Seu nome" value={form.customer_name} onChange={(e) => setForm({ ...form, customer_name: e.target.value })} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
-                <Input data-testid="app-phone" placeholder="WhatsApp" value={form.customer_phone} onChange={(e) => setForm({ ...form, customer_phone: e.target.value })} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
-                <Input data-testid="app-email" type="email" placeholder="E-mail" value={form.customer_email} onChange={(e) => setForm({ ...form, customer_email: e.target.value })} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
-                <Input data-testid="app-date" type="datetime-local" value={form.preferred_date} onChange={(e) => setForm({ ...form, preferred_date: e.target.value })} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
-                <Textarea data-testid="app-notes" placeholder="Descreva o problema (opcional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
+                <Input data-testid="app-name" placeholder="Seu nome" value={form.customer_name} onChange={(e) => setForm({ ...form, customer_name: e.target.value })} className="bg-[#0A0A0A] border-[#262626] text-white" />
+                <Input data-testid="app-phone" placeholder="WhatsApp" value={form.customer_phone} onChange={(e) => setForm({ ...form, customer_phone: e.target.value })} className="bg-[#0A0A0A] border-[#262626] text-white" />
+                <Input data-testid="app-email" type="email" placeholder="E-mail" value={form.customer_email} onChange={(e) => setForm({ ...form, customer_email: e.target.value })} className="bg-[#0A0A0A] border-[#262626] text-white" />
+                <Input data-testid="app-date" type="datetime-local" value={form.preferred_date} onChange={(e) => setForm({ ...form, preferred_date: e.target.value })} className="bg-[#0A0A0A] border-[#262626] text-white" />
+                <Textarea data-testid="app-notes" placeholder="Descreva o problema (opcional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="bg-[#0A0A0A] border-[#262626] text-white" />
                 <Button data-testid="app-submit" onClick={submit} disabled={loading} className="w-full btn-primary rounded-full">Confirmar agendamento</Button>
               </div>
             </>
           ) : (
-            <p className="text-sm text-[#A0A0AB]">Selecione um serviço ao lado para começar.</p>
+            <p className="text-sm text-[#A0A0A6]">Selecione um serviço ao lado para começar.</p>
           )}
         </div>
       </div>

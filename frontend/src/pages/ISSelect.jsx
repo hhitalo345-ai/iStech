@@ -9,9 +9,9 @@ export default function ISSelect() {
 
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
-      <p className="text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">iS Select</p>
+      <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">iS Select</p>
       <h1 className="font-display text-5xl md:text-6xl font-semibold tracking-tight">Seminovos com garantia</h1>
-      <p className="mt-4 text-[#A0A0AB] max-w-2xl">Aparelhos revisados, testados e certificados pela nossa equipe técnica. Parcelamento em até 12x sem juros.</p>
+      <p className="mt-4 text-[#A0A0A6] max-w-2xl">Aparelhos revisados, testados e certificados pela nossa equipe técnica. Parcelamento em até 12x sem juros.</p>
 
       <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {phones.map((p) => (
@@ -20,25 +20,25 @@ export default function ISSelect() {
             <div className="p-6">
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <p className="text-xs text-[#A0A0AB]">{p.brand}</p>
+                  <p className="text-xs text-[#A0A0A6]">{p.brand}</p>
                   <h3 className="font-display text-xl font-semibold">{p.model}</h3>
                 </div>
-                <span className="text-xs px-2 py-1 rounded-full bg-[#0055FF]/15 text-[#7DF9FF] border border-[#0055FF]/30">
+                <span className="text-xs px-2 py-1 rounded-full bg-[#D4AF37]/15 text-[#F5D67A] border border-[#D4AF37]/30">
                   {p.condition}
                 </span>
               </div>
-              <p className="text-xs text-[#A0A0AB]">{p.storage} · {p.color}</p>
+              <p className="text-xs text-[#A0A0A6]">{p.storage} · {p.color}</p>
               <ul className="mt-3 space-y-1">
                 {p.specs.slice(0, 3).map((s, i) => (
-                  <li key={i} className="text-xs text-[#A0A0AB] flex items-center gap-2"><CheckCircle2 size={12} className="text-[#0055FF]" /> {s}</li>
+                  <li key={i} className="text-xs text-[#A0A0A6] flex items-center gap-2"><CheckCircle2 size={12} className="text-[#D4AF37]" /> {s}</li>
                 ))}
               </ul>
-              <div className="mt-5 flex items-center gap-2 text-xs text-[#7DF9FF]">
+              <div className="mt-5 flex items-center gap-2 text-xs text-[#F5D67A]">
                 <ShieldCheck size={14} /> {p.warranty}
               </div>
               <div className="mt-4">
                 <p className="font-display text-2xl font-semibold">R$ {p.price.toFixed(2)}</p>
-                <p className="text-xs text-[#A0A0AB]">{p.installments}</p>
+                <p className="text-xs text-[#A0A0A6]">{p.installments}</p>
               </div>
               <a
                 data-testid={`phone-buy-${p.id}`}

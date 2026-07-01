@@ -35,37 +35,37 @@ export default function CartDrawer({ open, onOpenChange }) {
       <SheetContent
         data-testid="cart-drawer"
         side="right"
-        className="bg-[#0D0D1A] border-l border-[#2A2A35] text-white w-full sm:max-w-lg overflow-y-auto"
+        className="bg-[#0A0A0A] border-l border-[#262626] text-white w-full sm:max-w-lg overflow-y-auto"
       >
         <SheetHeader>
           <SheetTitle className="font-display text-2xl text-white">Seu carrinho</SheetTitle>
         </SheetHeader>
 
         {items.length === 0 ? (
-          <div className="mt-16 text-center text-[#A0A0AB]">
-            Carrinho vazio. <Link to="/loja" className="text-[#0055FF] underline">Ver produtos</Link>
+          <div className="mt-16 text-center text-[#A0A0A6]">
+            Carrinho vazio. <Link to="/loja" className="text-[#D4AF37] underline">Ver produtos</Link>
           </div>
         ) : (
           <>
             <div className="mt-6 space-y-4">
               {items.map((i) => (
-                <div key={i.product_id} data-testid={`cart-item-${i.product_id}`} className="flex gap-3 p-3 rounded-xl bg-[#12121A] border border-[#2A2A35]">
+                <div key={i.product_id} data-testid={`cart-item-${i.product_id}`} className="flex gap-3 p-3 rounded-xl bg-[#121212] border border-[#262626]">
                   <img src={i.image} alt={i.name} className="w-16 h-16 rounded-lg object-cover" />
                   <div className="flex-1">
                     <p className="text-sm font-medium">{i.name}</p>
-                    <p className="text-[#A0A0AB] text-xs mt-1">R$ {i.price.toFixed(2)}</p>
+                    <p className="text-[#A0A0A6] text-xs mt-1">R$ {i.price.toFixed(2)}</p>
                     <div className="flex items-center gap-2 mt-2">
-                      <button onClick={() => setQty(i.product_id, i.qty - 1)} className="w-7 h-7 grid place-items-center rounded-full border border-[#2A2A35]"><Minus size={12} /></button>
+                      <button onClick={() => setQty(i.product_id, i.qty - 1)} className="w-7 h-7 grid place-items-center rounded-full border border-[#262626]"><Minus size={12} /></button>
                       <span className="text-sm w-6 text-center">{i.qty}</span>
-                      <button onClick={() => setQty(i.product_id, i.qty + 1)} className="w-7 h-7 grid place-items-center rounded-full border border-[#2A2A35]"><Plus size={12} /></button>
-                      <button onClick={() => remove(i.product_id)} className="ml-auto text-[#A0A0AB] hover:text-red-400"><X size={16} /></button>
+                      <button onClick={() => setQty(i.product_id, i.qty + 1)} className="w-7 h-7 grid place-items-center rounded-full border border-[#262626]"><Plus size={12} /></button>
+                      <button onClick={() => remove(i.product_id)} className="ml-auto text-[#A0A0A6] hover:text-red-400"><X size={16} /></button>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 p-4 rounded-xl bg-[#12121A] border border-[#2A2A35]">
+            <div className="mt-6 p-4 rounded-xl bg-[#121212] border border-[#262626]">
               <p className="text-sm font-medium mb-2">Calcular frete</p>
               <div className="flex gap-2">
                 <Input
@@ -73,14 +73,14 @@ export default function CartDrawer({ open, onOpenChange }) {
                   placeholder="CEP (ex: 75845-000)"
                   value={cep}
                   onChange={(e) => setCep(e.target.value)}
-                  className="bg-[#0D0D1A] border-[#2A2A35] text-white"
+                  className="bg-[#0A0A0A] border-[#262626] text-white"
                 />
                 <Button data-testid="calc-freight-btn" onClick={calcFreight} disabled={loadingFreight} className="btn-primary rounded-full">
                   {loadingFreight ? <Loader2 className="animate-spin" size={16} /> : "Calcular"}
                 </Button>
               </div>
               {freight && (
-                <div data-testid="freight-result" className="mt-3 text-xs text-[#A0A0AB]">
+                <div data-testid="freight-result" className="mt-3 text-xs text-[#A0A0A6]">
                   <p>{freight.city} — {freight.uf}</p>
                   <p>Frete: <span className="text-white font-medium">R$ {freight.shipping.toFixed(2)}</span> · {freight.estimated_days} dias úteis</p>
                 </div>
@@ -88,13 +88,13 @@ export default function CartDrawer({ open, onOpenChange }) {
             </div>
 
             <div className="mt-6 space-y-1 text-sm">
-              <div className="flex justify-between text-[#A0A0AB]"><span>Subtotal</span><span>R$ {subtotal.toFixed(2)}</span></div>
-              <div className="flex justify-between text-[#A0A0AB]"><span>Frete</span><span>R$ {(freight?.shipping || 0).toFixed(2)}</span></div>
+              <div className="flex justify-between text-[#A0A0A6]"><span>Subtotal</span><span>R$ {subtotal.toFixed(2)}</span></div>
+              <div className="flex justify-between text-[#A0A0A6]"><span>Frete</span><span>R$ {(freight?.shipping || 0).toFixed(2)}</span></div>
               <div className="flex justify-between text-xl font-display font-semibold mt-2"><span>Total</span><span data-testid="cart-total">R$ {total.toFixed(2)}</span></div>
             </div>
 
             <div className="mt-6 flex gap-3">
-              <Button variant="outline" onClick={clear} className="rounded-full border-[#2A2A35] text-white bg-transparent hover:bg-[#1A1A26]">Limpar</Button>
+              <Button variant="outline" onClick={clear} className="rounded-full border-[#262626] text-white bg-transparent hover:bg-[#1A1A1A]">Limpar</Button>
               <Link
                 data-testid="checkout-link"
                 to={`/checkout?cep=${cep.replace(/\D/g, "")}`}

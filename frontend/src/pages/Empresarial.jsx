@@ -15,9 +15,9 @@ export default function Empresarial() {
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
       <div className="grid lg:grid-cols-2 gap-10 items-start">
         <div>
-          <p className="text-[#7DF9FF] text-sm uppercase tracking-widest mb-2">Empresarial</p>
+          <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">Empresarial</p>
           <h1 className="font-display text-5xl md:text-6xl font-semibold tracking-tight">Tecnologia para sua empresa</h1>
-          <p className="mt-4 text-[#A0A0AB]">Contratos flexíveis para empresas que valorizam performance, segurança e continuidade. Reduza custos e ganhe tranquilidade.</p>
+          <p className="mt-4 text-[#A0A0A6]">Contratos flexíveis para empresas que valorizam performance, segurança e continuidade. Reduza custos e ganhe tranquilidade.</p>
           <a
             data-testid="b2b-whatsapp"
             href={WHATSAPP_LINK("Olá! Quero saber sobre contratos empresariais iS Tech.")}
@@ -30,10 +30,10 @@ export default function Empresarial() {
         <div className="grid gap-3">
           {B2B.map((s, i) => (
             <div key={i} data-testid={`b2b-${i}`} className="is-card rounded-2xl p-5 flex items-start gap-4">
-              <s.icon size={22} className="text-[#0055FF] mt-1" />
+              <s.icon size={22} className="text-[#D4AF37] mt-1" />
               <div>
                 <h3 className="font-display text-base font-semibold">{s.title}</h3>
-                <p className="text-sm text-[#A0A0AB] mt-1">{s.desc}</p>
+                <p className="text-sm text-[#A0A0A6] mt-1">{s.desc}</p>
               </div>
             </div>
           ))}

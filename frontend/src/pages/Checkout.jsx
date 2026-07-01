@@ -55,26 +55,26 @@ export default function Checkout() {
   if (order) {
     return (
       <div className="max-w-2xl mx-auto px-5 py-16 text-center">
-        <CheckCircle2 size={56} className="mx-auto text-[#0055FF]" />
+        <CheckCircle2 size={56} className="mx-auto text-[#D4AF37]" />
         <h1 className="font-display text-4xl font-semibold mt-4">Pedido confirmado!</h1>
-        <p className="text-[#A0A0AB] mt-2">Número do pedido: <b>{order.id.slice(0, 8).toUpperCase()}</b></p>
+        <p className="text-[#A0A0A6] mt-2">Número do pedido: <b>{order.id.slice(0, 8).toUpperCase()}</b></p>
         <div className="mt-8 is-card rounded-3xl p-6 text-left">
           {order.payment_method === "pix" && (
             <>
               <p className="text-sm font-medium mb-2">Pague com Pix (código copia-e-cola):</p>
-              <p data-testid="pix-code" className="text-xs bg-[#0D0D1A] p-3 rounded-lg break-all border border-[#2A2A35]">{order.pix_code}</p>
-              <p className="text-xs text-[#7DF9FF] mt-2">⚠️ Integração Mercado Pago em modo demonstração (MOCKED).</p>
+              <p data-testid="pix-code" className="text-xs bg-[#0A0A0A] p-3 rounded-lg break-all border border-[#262626]">{order.pix_code}</p>
+              <p className="text-xs text-[#F5D67A] mt-2">⚠️ Integração Mercado Pago em modo demonstração (MOCKED).</p>
             </>
           )}
           {order.payment_method === "boleto" && (
             <>
               <p className="text-sm font-medium mb-2">Linha digitável do boleto:</p>
-              <p data-testid="boleto-code" className="text-xs bg-[#0D0D1A] p-3 rounded-lg font-mono border border-[#2A2A35]">{order.boleto_code}</p>
-              <p className="text-xs text-[#7DF9FF] mt-2">⚠️ Integração Mercado Pago em modo demonstração (MOCKED).</p>
+              <p data-testid="boleto-code" className="text-xs bg-[#0A0A0A] p-3 rounded-lg font-mono border border-[#262626]">{order.boleto_code}</p>
+              <p className="text-xs text-[#F5D67A] mt-2">⚠️ Integração Mercado Pago em modo demonstração (MOCKED).</p>
             </>
           )}
           {order.payment_method === "cartao" && (
-            <p className="text-sm">Pagamento por cartão em processamento. Você receberá a confirmação por e-mail. <span className="text-[#7DF9FF]">(MOCKED)</span></p>
+            <p className="text-sm">Pagamento por cartão em processamento. Você receberá a confirmação por e-mail. <span className="text-[#F5D67A]">(MOCKED)</span></p>
           )}
         </div>
         <Link to="/" className="mt-8 inline-flex btn-primary rounded-full px-6 py-3 text-sm">Voltar à página inicial</Link>
@@ -87,22 +87,22 @@ export default function Checkout() {
       <h1 className="font-display text-4xl font-semibold tracking-tight mb-8">Checkout</h1>
 
       {items.length === 0 ? (
-        <div className="is-card rounded-2xl p-10 text-center text-[#A0A0AB]">
-          Seu carrinho está vazio. <Link to="/loja" className="text-[#0055FF]">Ver produtos</Link>
+        <div className="is-card rounded-2xl p-10 text-center text-[#A0A0A6]">
+          Seu carrinho está vazio. <Link to="/loja" className="text-[#D4AF37]">Ver produtos</Link>
         </div>
       ) : (
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
             <div className="is-card rounded-3xl p-6 space-y-3">
               <h3 className="font-display text-xl font-semibold mb-2">Dados</h3>
-              <Input data-testid="co-name" placeholder="Nome completo" value={form.customer_name} onChange={e => setForm({...form, customer_name: e.target.value})} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
-              <Input data-testid="co-email" type="email" placeholder="E-mail" value={form.customer_email} onChange={e => setForm({...form, customer_email: e.target.value})} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
-              <Input data-testid="co-phone" placeholder="Telefone / WhatsApp" value={form.customer_phone} onChange={e => setForm({...form, customer_phone: e.target.value})} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
+              <Input data-testid="co-name" placeholder="Nome completo" value={form.customer_name} onChange={e => setForm({...form, customer_name: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+              <Input data-testid="co-email" type="email" placeholder="E-mail" value={form.customer_email} onChange={e => setForm({...form, customer_email: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+              <Input data-testid="co-phone" placeholder="Telefone / WhatsApp" value={form.customer_phone} onChange={e => setForm({...form, customer_phone: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
               <div className="flex gap-2">
-                <Input data-testid="co-cep" placeholder="CEP" value={form.cep} onChange={e => setForm({...form, cep: e.target.value})} onBlur={calcFreight} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
+                <Input data-testid="co-cep" placeholder="CEP" value={form.cep} onChange={e => setForm({...form, cep: e.target.value})} onBlur={calcFreight} className="bg-[#0A0A0A] border-[#262626] text-white" />
                 <Button data-testid="co-calc" type="button" onClick={calcFreight} className="btn-primary rounded-full">Calcular</Button>
               </div>
-              <Input data-testid="co-address" placeholder="Endereço completo (rua, número, complemento)" value={form.address} onChange={e => setForm({...form, address: e.target.value})} className="bg-[#0D0D1A] border-[#2A2A35] text-white" />
+              <Input data-testid="co-address" placeholder="Endereço completo (rua, número, complemento)" value={form.address} onChange={e => setForm({...form, address: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
             </div>
 
             <div className="is-card rounded-3xl p-6">
@@ -118,12 +118,12 @@ export default function Checkout() {
                     data-testid={`pay-${m.id}`}
                     onClick={() => setMethod(m.id)}
                     className={`p-4 rounded-2xl border text-left transition-colors ${
-                      method === m.id ? "border-[#0055FF] bg-[#0055FF]/10" : "border-[#2A2A35]"
+                      method === m.id ? "border-[#D4AF37] bg-[#D4AF37]/10" : "border-[#262626]"
                     }`}
                   >
-                    <m.icon size={20} className="text-[#0055FF] mb-2" />
+                    <m.icon size={20} className="text-[#D4AF37] mb-2" />
                     <p className="font-medium">{m.label}</p>
-                    <p className="text-xs text-[#A0A0AB]">{m.desc}</p>
+                    <p className="text-xs text-[#A0A0A6]">{m.desc}</p>
                   </button>
                 ))}
               </div>
@@ -134,20 +134,20 @@ export default function Checkout() {
             <h3 className="font-display text-xl font-semibold mb-4">Resumo</h3>
             <div className="space-y-2 text-sm">
               {items.map(i => (
-                <div key={i.product_id} className="flex justify-between text-[#A0A0AB]">
+                <div key={i.product_id} className="flex justify-between text-[#A0A0A6]">
                   <span>{i.qty}x {i.name}</span>
                   <span>R$ {(i.price * i.qty).toFixed(2)}</span>
                 </div>
               ))}
-              <hr className="border-[#2A2A35] my-3" />
-              <div className="flex justify-between text-[#A0A0AB]"><span>Subtotal</span><span>R$ {subtotal.toFixed(2)}</span></div>
-              <div className="flex justify-between text-[#A0A0AB]"><span>Frete</span><span>R$ {(freight?.shipping || 0).toFixed(2)}</span></div>
+              <hr className="border-[#262626] my-3" />
+              <div className="flex justify-between text-[#A0A0A6]"><span>Subtotal</span><span>R$ {subtotal.toFixed(2)}</span></div>
+              <div className="flex justify-between text-[#A0A0A6]"><span>Frete</span><span>R$ {(freight?.shipping || 0).toFixed(2)}</span></div>
               <div className="flex justify-between font-display text-xl font-semibold mt-2"><span>Total</span><span data-testid="co-total">R$ {total.toFixed(2)}</span></div>
             </div>
             <Button data-testid="co-finish" onClick={finish} disabled={loading} className="mt-6 w-full btn-primary rounded-full h-12">
               {loading ? "Processando..." : "Finalizar pedido"}
             </Button>
-            <p className="mt-3 text-xs text-[#7DF9FF] text-center">Integração Mercado Pago em modo demonstração</p>
+            <p className="mt-3 text-xs text-[#F5D67A] text-center">Integração Mercado Pago em modo demonstração</p>
           </div>
         </div>
       )}
