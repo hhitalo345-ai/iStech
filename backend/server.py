@@ -417,6 +417,42 @@ async def ai_diagnostic(inp: DiagnosticIn):
     return DiagnosticOut(**data)
 
 
+# --- Admin listing endpoints ---
+@api.get("/admin/orders")
+async def admin_orders(admin=Depends(get_admin)):
+    return await db.orders.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+
+@api.get("/admin/messages")
+async def admin_messages(admin=Depends(get_admin)):
+    return await db.contacts.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+
+@api.get("/admin/appointments")
+async def admin_appointments(admin=Depends(get_admin)):
+    return await db.appointments.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+
+@api.get("/admin/repairs")
+async def admin_repairs(admin=Depends(get_admin)):
+    return await db.repairs.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+
+@api.get("/admin/products")
+async def admin_products(admin=Depends(get_admin)):
+    return await db.products.find({}, {"_id": 0}).to_list(1000)
+
+@api.get("/admin/used-phones")
+async def admin_phones(admin=Depends(get_admin)):
+    return await db.used_phones.find({}, {"_id": 0}).to_list(1000)
+
+@api.patch("/admin/orders/{oid}")
+async def admin_update_order(oid: str, patch: dict, admin=Depends(get_admin)):
+    await db.orders.update_one({"id": oid}, {"$set": patch})
+    return await db.orders.find_one({"id": oid}, {"_id": 0})
+
+@api.delete("/admin/products/{pid}")
+async def admin_delete_product(pid: str, admin=Depends(get_admin)):
+    await db.products.delete_one({"id": pid})
+    return {"deleted": True}
+
+
 # --- Health ---
 @api.get("/")
 async def root():

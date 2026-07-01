@@ -16,6 +16,7 @@ import Rastreio from "./pages/Rastreio";
 import { Blog, BlogPost } from "./pages/Blog";
 import Diagnostico from "./pages/Diagnostico";
 import Checkout from "./pages/Checkout";
+import { AdminLogin, AdminDashboard } from "./pages/Admin";
 
 export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
@@ -40,6 +41,8 @@ export default function App() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/diagnostico" element={<Diagnostico />} />
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
       </Layout>
       <CartDrawer open={cartOpen} onOpenChange={setCartOpen} />
