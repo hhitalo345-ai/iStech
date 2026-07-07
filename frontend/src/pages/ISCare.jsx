@@ -1,6 +1,6 @@
 import React from "react";
 import { Check, Sparkles } from "lucide-react";
-import { WHATSAPP_LINK } from "../lib/api";
+import { useSettings, waLink } from "../lib/settings";
 
 const PLANS = [
   {
@@ -18,6 +18,7 @@ const PLANS = [
 ];
 
 export default function ISCare() {
+  const settings = useSettings();
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
       <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">iS Care</p>
@@ -51,7 +52,7 @@ export default function ISCare() {
             </ul>
             <a
               data-testid={`sign-plan-${p.name.toLowerCase()}`}
-              href={WHATSAPP_LINK(`Olá iS Tech! Quero assinar o plano ${p.name} (R$ ${p.price}/mês).`)}
+              href={waLink(settings, `Olá iS Tech! Quero assinar o plano ${p.name} (R$ ${p.price}/mês).`)}
               target="_blank" rel="noreferrer"
               className="mt-8 block text-center btn-primary rounded-full py-3 text-sm font-medium"
             >

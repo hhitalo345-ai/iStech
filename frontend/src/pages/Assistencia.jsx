@@ -1,6 +1,6 @@
 import React from "react";
 import { Smartphone, Battery, Cable, Cpu, HardDrive, RefreshCw, Monitor, Zap, ShieldCheck, Database, Wrench } from "lucide-react";
-import { WHATSAPP_LINK } from "../lib/api";
+import { useSettings, waLink } from "../lib/settings";
 
 const SERVICES = [
   { icon: Smartphone, name: "Troca de tela", desc: "Reposição de displays originais e compatíveis para todas as marcas." },
@@ -17,6 +17,7 @@ const SERVICES = [
 ];
 
 export default function Assistencia() {
+  const settings = useSettings();
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
       <p className="text-[#F5D67A] text-sm uppercase tracking-widest mb-2">Assistência Técnica</p>
@@ -31,7 +32,7 @@ export default function Assistencia() {
             <p className="text-sm text-[#A0A0A6]">{s.desc}</p>
             <a
               data-testid={`service-quote-${i}`}
-              href={WHATSAPP_LINK(`Olá! Gostaria de um orçamento para: ${s.name}`)}
+              href={waLink(settings, `Olá! Gostaria de um orçamento para: ${s.name}`)}
               target="_blank" rel="noreferrer"
               className="mt-5 inline-flex btn-primary rounded-full px-4 py-2 text-xs font-medium"
             >

@@ -417,6 +417,31 @@ async def ai_diagnostic(inp: DiagnosticIn):
     return DiagnosticOut(**data)
 
 
+# --- Settings (public read, admin write) ---
+DEFAULT_SETTINGS = {
+    "whatsapp": "5564999990000",
+    "whatsapp_display": "(64) 99999-0000",
+    "email": "contato@istech.com.br",
+    "instagram_url": "https://instagram.com/istech.oficial",
+    "instagram_handle": "@istech.oficial",
+    "address": "Av. Tecnologia, 100 — Cachoeira Alta, GO",
+    "map_embed": "https://www.google.com/maps?q=Cachoeira+Alta+GO&output=embed",
+}
+
+
+@api.get("/settings")
+async def get_settings():
+    s = await db.settings.find_one({"_id": "main"}, {"_id": 0})
+    return s or DEFAULT_SETTINGS
+
+
+@api.put("/settings")
+async def update_settings(patch: dict, admin=Depends(get_admin)):
+    await db.settings.update_one({"_id": "main"}, {"$set": patch}, upsert=True)
+    s = await db.settings.find_one({"_id": "main"}, {"_id": 0})
+    return s
+
+
 # --- Admin listing endpoints ---
 @api.get("/admin/orders")
 async def admin_orders(admin=Depends(get_admin)):
@@ -484,6 +509,10 @@ async def seed():
         })
     elif not verify_pw(admin_password, existing["password_hash"]):
         await db.users.update_one({"email": admin_email}, {"$set": {"password_hash": hash_pw(admin_password)}})
+
+    # Settings default
+    if not await db.settings.find_one({"_id": "main"}):
+        await db.settings.insert_one({"_id": "main", **DEFAULT_SETTINGS})
 
     # Products
     if await db.products.count_documents({}) == 0:

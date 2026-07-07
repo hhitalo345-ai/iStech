@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { api, CONTACT, WHATSAPP_LINK } from "../lib/api";
+import { api } from "../lib/api";
+import { useSettings, waLink } from "../lib/settings";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { Button } from "../components/ui/button";
@@ -7,6 +8,7 @@ import { toast } from "sonner";
 import { Instagram, MessageCircle, MapPin, Mail, Phone } from "lucide-react";
 
 export default function Contato() {
+  const settings = useSettings();
   const [f, setF] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [loading, setLoading] = useState(false);
 
@@ -38,25 +40,25 @@ export default function Contato() {
         </form>
 
         <div className="space-y-4">
-          <a href={WHATSAPP_LINK("Olá! Vim pela página de contato.")} target="_blank" rel="noreferrer" className="is-card rounded-2xl p-5 flex items-center gap-4">
+          <a href={waLink(settings, "Olá! Vim pela página de contato.")} target="_blank" rel="noreferrer" className="is-card rounded-2xl p-5 flex items-center gap-4">
             <MessageCircle size={24} className="text-[#25D366]" />
-            <div><p className="text-xs text-[#A0A0A6]">WhatsApp</p><p className="font-medium">{CONTACT.phone}</p></div>
+            <div><p className="text-xs text-[#A0A0A6]">WhatsApp</p><p className="font-medium">{settings?.whatsapp_display}</p></div>
           </a>
-          <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="is-card rounded-2xl p-5 flex items-center gap-4">
+          <a href={settings?.instagram_url} target="_blank" rel="noreferrer" className="is-card rounded-2xl p-5 flex items-center gap-4">
             <Instagram size={24} className="text-[#D4AF37]" />
-            <div><p className="text-xs text-[#A0A0A6]">Instagram</p><p className="font-medium">@istech.oficial</p></div>
+            <div><p className="text-xs text-[#A0A0A6]">Instagram</p><p className="font-medium">{settings?.instagram_handle}</p></div>
           </a>
           <div className="is-card rounded-2xl p-5 flex items-center gap-4">
             <Mail size={24} className="text-[#D4AF37]" />
-            <div><p className="text-xs text-[#A0A0A6]">E-mail</p><p className="font-medium">{CONTACT.email}</p></div>
+            <div><p className="text-xs text-[#A0A0A6]">E-mail</p><p className="font-medium">{settings?.email}</p></div>
           </div>
           <div className="is-card rounded-2xl p-5 flex items-center gap-4">
             <MapPin size={24} className="text-[#D4AF37]" />
-            <div><p className="text-xs text-[#A0A0A6]">Endereço</p><p className="font-medium">{CONTACT.address}</p></div>
+            <div><p className="text-xs text-[#A0A0A6]">Endereço</p><p className="font-medium">{settings?.address}</p></div>
           </div>
           <iframe
             data-testid="contact-map"
-            src={CONTACT.mapEmbed}
+            src={settings?.map_embed}
             className="w-full h-64 rounded-2xl border border-[#262626]"
             title="Mapa iS Tech"
           />

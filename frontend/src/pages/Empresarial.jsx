@@ -1,6 +1,6 @@
 import React from "react";
 import { Building2, Network, Shield, Wrench, Users, ChevronRight } from "lucide-react";
-import { WHATSAPP_LINK } from "../lib/api";
+import { useSettings, waLink } from "../lib/settings";
 
 const B2B = [
   { icon: Wrench, title: "Manutenção preventiva", desc: "Contratos mensais que evitam paradas na sua operação." },
@@ -11,6 +11,7 @@ const B2B = [
 ];
 
 export default function Empresarial() {
+  const settings = useSettings();
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
       <div className="grid lg:grid-cols-2 gap-10 items-start">
@@ -20,7 +21,7 @@ export default function Empresarial() {
           <p className="mt-4 text-[#A0A0A6]">Contratos flexíveis para empresas que valorizam performance, segurança e continuidade. Reduza custos e ganhe tranquilidade.</p>
           <a
             data-testid="b2b-whatsapp"
-            href={WHATSAPP_LINK("Olá! Quero saber sobre contratos empresariais iS Tech.")}
+            href={waLink(settings, "Olá! Quero saber sobre contratos empresariais iS Tech.")}
             target="_blank" rel="noreferrer"
             className="mt-8 inline-flex btn-primary rounded-full px-6 py-3 text-sm font-medium items-center gap-2"
           >

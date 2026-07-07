@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, ShoppingCart, MessageCircle, Search } from "lucide-react";
-import { WHATSAPP_LINK } from "../lib/api";
 import { useCart } from "../lib/cart";
+import { useSettings, waLink } from "../lib/settings";
 
 const NAV = [
   { to: "/", label: "Início" },
@@ -22,6 +22,7 @@ export default function Layout({ children, onOpenCart }) {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   const { count } = useCart();
+  const settings = useSettings();
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F7]">
       <header
@@ -67,7 +68,7 @@ export default function Layout({ children, onOpenCart }) {
             </button>
             <a
               data-testid="header-whatsapp"
-              href={WHATSAPP_LINK("Olá! Vim pelo site da iS Tech.")}
+              href={waLink(settings, "Olá! Vim pelo site da iS Tech.")}
               target="_blank"
               rel="noreferrer"
               className="hidden md:inline-flex btn-primary rounded-full px-4 py-2 text-sm font-medium"
@@ -108,7 +109,7 @@ export default function Layout({ children, onOpenCart }) {
       {/* Floating WhatsApp */}
       <a
         data-testid="floating-whatsapp"
-        href={WHATSAPP_LINK("Olá iS Tech! Preciso de ajuda.")}
+        href={waLink(settings, "Olá iS Tech! Preciso de ajuda.")}
         target="_blank"
         rel="noreferrer"
         className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full px-4 py-3 bg-[#25D366] text-black font-semibold shadow-2xl hover:scale-105 transition-transform"
@@ -150,8 +151,8 @@ export default function Layout({ children, onOpenCart }) {
             <h4 className="font-display font-semibold mb-3">Contato</h4>
             <ul className="text-sm text-[#A0A0A6] space-y-2">
               <li>Cachoeira Alta — GO</li>
-              <li>contato@istech.com.br</li>
-              <li>(64) 99999-0000</li>
+              <li>{settings?.email || "contato@istech.com.br"}</li>
+              <li>{settings?.whatsapp_display || "(64) 99999-0000"}</li>
             </ul>
           </div>
         </div>

@@ -5,7 +5,8 @@ import {
   ShieldCheck, Zap, Wrench, RefreshCcw, Headphones, Search, ArrowRight, Sparkles, Star,
 } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { WHATSAPP_LINK, api } from "../lib/api";
+import { api } from "../lib/api";
+import { useSettings, waLink } from "../lib/settings";
 import { useEffect, useState } from "react";
 
 const DIFFERENTIALS = [
@@ -18,6 +19,7 @@ const DIFFERENTIALS = [
 ];
 
 export default function Home() {
+  const settings = useSettings();
   const [testimonials, setTestimonials] = useState([]);
   useEffect(() => {
     api.get("/testimonials").then((r) => setTestimonials(r.data)).catch(() => {});
@@ -43,7 +45,7 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   data-testid="hero-whatsapp-btn"
-                  href={WHATSAPP_LINK("Olá iS Tech! Gostaria de um orçamento.")}
+                  href={waLink(settings, "Olá iS Tech! Gostaria de um orçamento.")}
                   target="_blank" rel="noreferrer"
                   className="btn-primary rounded-full px-6 py-3 text-sm font-medium inline-flex items-center gap-2"
                 >

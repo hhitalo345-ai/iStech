@@ -5,7 +5,8 @@ export const API = `${BACKEND}/api`;
 
 export const api = axios.create({ baseURL: API });
 
-export const WHATSAPP = "5564999990000"; // +55 64 99999-0000 placeholder
+// Kept for backward compat — dynamic values come from useSettings()
+export const WHATSAPP = "5564999990000";
 export const WHATSAPP_LINK = (msg = "") =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
@@ -14,6 +15,5 @@ export const CONTACT = {
   email: "contato@istech.com.br",
   instagram: "https://instagram.com/istech.oficial",
   address: "Av. Tecnologia, 100 — Cachoeira Alta, GO",
-  mapEmbed:
-    "https://www.google.com/maps?q=Cachoeira+Alta+GO&output=embed",
+  mapEmbed: "https://www.google.com/maps?q=Cachoeira+Alta+GO&output=embed",
 };

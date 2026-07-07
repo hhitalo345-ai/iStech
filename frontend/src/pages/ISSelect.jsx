@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
-import { WHATSAPP_LINK } from "../lib/api";
+import { useSettings, waLink } from "../lib/settings";
 
 export default function ISSelect() {
+  const settings = useSettings();
   const [phones, setPhones] = useState([]);
   useEffect(() => { api.get("/used-phones").then(r => setPhones(r.data)); }, []);
 
@@ -42,7 +43,7 @@ export default function ISSelect() {
               </div>
               <a
                 data-testid={`phone-buy-${p.id}`}
-                href={WHATSAPP_LINK(`Olá! Tenho interesse no ${p.brand} ${p.model} ${p.storage}.`)}
+                href={waLink(settings, `Olá! Tenho interesse no ${p.brand} ${p.model} ${p.storage}.`)}
                 target="_blank" rel="noreferrer"
                 className="mt-5 block text-center btn-primary rounded-full py-2.5 text-sm font-medium"
               >

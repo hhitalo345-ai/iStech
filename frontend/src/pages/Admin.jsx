@@ -4,7 +4,9 @@ import { api } from "../lib/api";
 import { Input } from "../components/ui/input";
 import { Button } from "../components/ui/button";
 import { toast } from "sonner";
-import { LogOut, Loader2 } from "lucide-react";
+import { LogOut, Loader2, Plus } from "lucide-react";
+import { invalidateSettings } from "../lib/settings";
+import { Textarea } from "../components/ui/textarea";
 
 const TOKEN_KEY = "istech_admin_token";
 const getToken = () => localStorage.getItem(TOKEN_KEY);
@@ -54,18 +56,25 @@ export function AdminDashboard() {
   const [messages, setMessages] = useState([]);
   const [appointments, setAppointments] = useState([]);
   const [products, setProducts] = useState([]);
+  const [phones, setPhones] = useState([]);
+  const [settings, setSettings] = useState(null);
+  const [showAddProduct, setShowAddProduct] = useState(false);
+  const [showAddPhone, setShowAddPhone] = useState(false);
   const nav = useNavigate();
 
   const loadAll = async () => {
     try {
-      const [o, r, m, a, p] = await Promise.all([
+      const [o, r, m, a, p, ph, s] = await Promise.all([
         api.get("/admin/orders", { headers: authHeader() }),
         api.get("/admin/repairs", { headers: authHeader() }),
         api.get("/admin/messages", { headers: authHeader() }),
         api.get("/admin/appointments", { headers: authHeader() }),
         api.get("/admin/products", { headers: authHeader() }),
+        api.get("/admin/used-phones", { headers: authHeader() }),
+        api.get("/settings"),
       ]);
-      setOrders(o.data); setRepairs(r.data); setMessages(m.data); setAppointments(a.data); setProducts(p.data);
+      setOrders(o.data); setRepairs(r.data); setMessages(m.data);
+      setAppointments(a.data); setProducts(p.data); setPhones(ph.data); setSettings(s.data);
     } catch (e) {
       if (e?.response?.status === 401) { clearToken(); nav("/admin/login"); }
     }
@@ -103,6 +112,8 @@ export function AdminDashboard() {
     { id: "appointments", label: "Agendamentos", count: appointments.length },
     { id: "messages", label: "Mensagens", count: messages.length },
     { id: "products", label: "Produtos", count: products.length },
+    { id: "phones", label: "Seminovos", count: phones.length },
+    { id: "settings", label: "Configurações", count: null },
   ];
 
   return (
@@ -127,7 +138,7 @@ export function AdminDashboard() {
               tab === t.id ? "bg-[#D4AF37] text-black font-medium" : "text-[#A0A0A6] hover:text-white"
             }`}
           >
-            {t.label} <span className="opacity-60">({t.count})</span>
+            {t.label} {t.count !== null && <span className="opacity-60">({t.count})</span>}
           </button>
         ))}
       </div>
@@ -198,19 +209,189 @@ export function AdminDashboard() {
       )}
 
       {tab === "products" && (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {products.map(p => (
-            <div key={p.id} className="is-card rounded-2xl p-4">
-              <img src={p.image} className="w-full aspect-square object-cover rounded-xl mb-3" alt="" />
-              <p className="text-xs text-[#A0A0A6] uppercase">{p.category}</p>
-              <p className="font-medium text-sm">{p.name}</p>
-              <p className="text-[#D4AF37] font-semibold mt-1">R$ {p.price.toFixed(2)}</p>
-              <p className="text-xs text-[#A0A0A6]">Estoque: {p.stock}</p>
-              <Button onClick={() => deleteProduct(p.id)} variant="outline" className="mt-3 w-full rounded-full border-red-500/40 text-red-400 bg-transparent hover:bg-red-500/10">Excluir</Button>
-            </div>
-          ))}
-        </div>
+        <>
+          <Button onClick={() => setShowAddProduct(true)} className="mb-4 btn-primary rounded-full"><Plus size={14} className="mr-1" /> Novo produto</Button>
+          {showAddProduct && <ProductForm onClose={() => setShowAddProduct(false)} onDone={loadAll} />}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {products.map(p => (
+              <div key={p.id} className="is-card rounded-2xl p-4">
+                <img src={p.image} className="w-full aspect-square object-cover rounded-xl mb-3" alt="" />
+                <p className="text-xs text-[#A0A0A6] uppercase">{p.category}</p>
+                <p className="font-medium text-sm">{p.name}</p>
+                <p className="text-[#D4AF37] font-semibold mt-1">R$ {p.price.toFixed(2)}</p>
+                <p className="text-xs text-[#A0A0A6]">Estoque: {p.stock}</p>
+                <Button onClick={() => deleteProduct(p.id)} variant="outline" className="mt-3 w-full rounded-full border-red-500/40 text-red-400 bg-transparent hover:bg-red-500/10">Excluir</Button>
+              </div>
+            ))}
+          </div>
+        </>
       )}
+
+      {tab === "phones" && (
+        <>
+          <Button onClick={() => setShowAddPhone(true)} className="mb-4 btn-primary rounded-full"><Plus size={14} className="mr-1" /> Novo seminovo</Button>
+          {showAddPhone && <PhoneForm onClose={() => setShowAddPhone(false)} onDone={loadAll} />}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {phones.map(p => (
+              <div key={p.id} className="is-card rounded-2xl p-4">
+                <img src={p.images[0]} className="w-full aspect-square object-cover rounded-xl mb-3" alt="" />
+                <p className="text-xs text-[#A0A0A6] uppercase">{p.brand}</p>
+                <p className="font-medium text-sm">{p.model} — {p.storage}</p>
+                <p className="text-[#D4AF37] font-semibold mt-1">R$ {p.price.toFixed(2)}</p>
+                <p className="text-xs text-[#A0A0A6]">Cor: {p.color} · Estado: {p.condition}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {tab === "settings" && settings && (
+        <SettingsForm current={settings} onDone={loadAll} />
+      )}
+    </div>
+  );
+}
+
+function ProductForm({ onClose, onDone }) {
+  const [f, setF] = useState({ name: "", category: "capinhas", description: "", price: 0, image: "", stock: 10, featured: false });
+  const [loading, setLoading] = useState(false);
+  const submit = async () => {
+    if (!f.name || !f.image || !f.price) return toast.error("Preencha nome, imagem e preço");
+    setLoading(true);
+    try {
+      await api.post("/products", { ...f, price: parseFloat(f.price), stock: parseInt(f.stock) }, { headers: authHeader() });
+      toast.success("Produto adicionado!");
+      onClose(); onDone();
+    } catch (e) { toast.error("Erro ao criar"); }
+    finally { setLoading(false); }
+  };
+  return (
+    <div className="is-card rounded-2xl p-6 mb-4 space-y-3">
+      <h3 className="font-display text-xl font-semibold">Novo produto</h3>
+      <Input placeholder="Nome" value={f.name} onChange={e => setF({...f, name: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+      <select value={f.category} onChange={e => setF({...f, category: e.target.value})} className="w-full h-10 rounded-lg bg-[#0A0A0A] border border-[#262626] px-3 text-white text-sm">
+        {["capinhas","peliculas","carregadores","cabos","fones","smartwatches","caixas-som","outros"].map(c => <option key={c} value={c}>{c}</option>)}
+      </select>
+      <Textarea placeholder="Descrição" value={f.description} onChange={e => setF({...f, description: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+      <Input placeholder="URL da imagem" value={f.image} onChange={e => setF({...f, image: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+      <div className="grid grid-cols-2 gap-3">
+        <Input placeholder="Preço" type="number" step="0.01" value={f.price} onChange={e => setF({...f, price: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+        <Input placeholder="Estoque" type="number" value={f.stock} onChange={e => setF({...f, stock: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+      </div>
+      <div className="flex gap-3">
+        <Button onClick={submit} disabled={loading} className="btn-primary rounded-full flex-1">Adicionar</Button>
+        <Button onClick={onClose} variant="outline" className="rounded-full border-[#262626] bg-transparent text-white">Cancelar</Button>
+      </div>
+    </div>
+  );
+}
+
+function PhoneForm({ onClose, onDone }) {
+  const [f, setF] = useState({
+    model: "", brand: "", storage: "", color: "", condition: "excelente",
+    price: 0, installments: "12x sem juros", warranty: "90 dias iS Tech",
+    images: "", specs: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const submit = async () => {
+    if (!f.model || !f.brand || !f.price || !f.images) return toast.error("Preencha modelo, marca, preço e imagem");
+    setLoading(true);
+    try {
+      await api.post("/used-phones", {
+        ...f,
+        price: parseFloat(f.price),
+        images: f.images.split("\n").map(s => s.trim()).filter(Boolean),
+        specs: f.specs.split("\n").map(s => s.trim()).filter(Boolean),
+      }, { headers: authHeader() });
+      toast.success("Seminovo publicado!");
+      onClose(); onDone();
+    } catch (e) { toast.error("Erro ao publicar"); }
+    finally { setLoading(false); }
+  };
+  return (
+    <div className="is-card rounded-2xl p-6 mb-4 space-y-3">
+      <h3 className="font-display text-xl font-semibold">Novo seminovo</h3>
+      <div className="grid grid-cols-2 gap-3">
+        <Input placeholder="Marca (Apple, Samsung...)" value={f.brand} onChange={e => setF({...f, brand: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+        <Input placeholder="Modelo (iPhone 13)" value={f.model} onChange={e => setF({...f, model: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+        <Input placeholder="Armazenamento (128GB)" value={f.storage} onChange={e => setF({...f, storage: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+        <Input placeholder="Cor" value={f.color} onChange={e => setF({...f, color: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+        <select value={f.condition} onChange={e => setF({...f, condition: e.target.value})} className="h-10 rounded-lg bg-[#0A0A0A] border border-[#262626] px-3 text-white text-sm">
+          <option value="excelente">excelente</option>
+          <option value="muito bom">muito bom</option>
+          <option value="bom">bom</option>
+        </select>
+        <Input placeholder="Preço" type="number" step="0.01" value={f.price} onChange={e => setF({...f, price: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+        <Input placeholder="Parcelamento" value={f.installments} onChange={e => setF({...f, installments: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+        <Input placeholder="Garantia" value={f.warranty} onChange={e => setF({...f, warranty: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+      </div>
+      <Textarea placeholder="URLs das imagens (uma por linha)" rows={3} value={f.images} onChange={e => setF({...f, images: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+      <Textarea placeholder="Especificações (uma por linha)" rows={4} value={f.specs} onChange={e => setF({...f, specs: e.target.value})} className="bg-[#0A0A0A] border-[#262626] text-white" />
+      <div className="flex gap-3">
+        <Button onClick={submit} disabled={loading} className="btn-primary rounded-full flex-1">Publicar</Button>
+        <Button onClick={onClose} variant="outline" className="rounded-full border-[#262626] bg-transparent text-white">Cancelar</Button>
+      </div>
+    </div>
+  );
+}
+
+function SettingsForm({ current, onDone }) {
+  const [f, setF] = useState(current);
+  const [loading, setLoading] = useState(false);
+  const save = async () => {
+    setLoading(true);
+    try {
+      await api.put("/settings", f, { headers: authHeader() });
+      invalidateSettings();
+      toast.success("Configurações atualizadas!");
+      onDone();
+    } catch (e) { toast.error("Erro ao salvar"); }
+    finally { setLoading(false); }
+  };
+  return (
+    <div className="is-card rounded-3xl p-6 max-w-2xl space-y-4">
+      <h3 className="font-display text-2xl font-semibold">Contatos e integrações</h3>
+      <p className="text-sm text-[#A0A0A6]">Estas configurações aparecem no site inteiro: botões de WhatsApp, rodapé, página de contato, mapa etc.</p>
+
+      <div>
+        <label className="text-xs text-[#A0A0A6]">WhatsApp (só números, com DDD e DDI 55)</label>
+        <Input placeholder="5564999990000" value={f.whatsapp} onChange={e => setF({...f, whatsapp: e.target.value.replace(/\D/g, "")})} className="mt-1 bg-[#0A0A0A] border-[#262626] text-white" />
+        <p className="text-xs text-[#A0A0A6] mt-1">Exemplo: <b>5564999990000</b> (Brasil + DDD 64 + número).</p>
+      </div>
+
+      <div>
+        <label className="text-xs text-[#A0A0A6]">Como o WhatsApp aparece exibido</label>
+        <Input placeholder="(64) 99999-0000" value={f.whatsapp_display} onChange={e => setF({...f, whatsapp_display: e.target.value})} className="mt-1 bg-[#0A0A0A] border-[#262626] text-white" />
+      </div>
+
+      <div>
+        <label className="text-xs text-[#A0A0A6]">E-mail</label>
+        <Input value={f.email} onChange={e => setF({...f, email: e.target.value})} className="mt-1 bg-[#0A0A0A] border-[#262626] text-white" />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label className="text-xs text-[#A0A0A6]">Instagram (URL completa)</label>
+          <Input value={f.instagram_url} onChange={e => setF({...f, instagram_url: e.target.value})} className="mt-1 bg-[#0A0A0A] border-[#262626] text-white" />
+        </div>
+        <div>
+          <label className="text-xs text-[#A0A0A6]">Instagram (@)</label>
+          <Input value={f.instagram_handle} onChange={e => setF({...f, instagram_handle: e.target.value})} className="mt-1 bg-[#0A0A0A] border-[#262626] text-white" />
+        </div>
+      </div>
+
+      <div>
+        <label className="text-xs text-[#A0A0A6]">Endereço</label>
+        <Input value={f.address} onChange={e => setF({...f, address: e.target.value})} className="mt-1 bg-[#0A0A0A] border-[#262626] text-white" />
+      </div>
+
+      <div>
+        <label className="text-xs text-[#A0A0A6]">Google Maps (URL de embed — modo Incorporar mapa)</label>
+        <Textarea rows={2} value={f.map_embed} onChange={e => setF({...f, map_embed: e.target.value})} className="mt-1 bg-[#0A0A0A] border-[#262626] text-white" />
+        <p className="text-xs text-[#A0A0A6] mt-1">No Google Maps → compartilhar → Incorporar mapa → copie o valor do atributo <b>src</b>.</p>
+      </div>
+
+      <Button onClick={save} disabled={loading} className="btn-primary rounded-full w-full">Salvar configurações</Button>
     </div>
   );
 }
